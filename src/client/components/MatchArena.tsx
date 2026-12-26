@@ -375,9 +375,10 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
                 ? state.self.name
                 : state.opponent.name
               : (() => {
+                  const targetUid = ev.target.uid;
                   const tm =
-                    state.self.board.find((m) => m.uid === ev.target.uid) ??
-                    state.opponent.board.find((m) => m.uid === ev.target.uid);
+                    state.self.board.find((m) => m.uid === targetUid) ??
+                    state.opponent.board.find((m) => m.uid === targetUid);
                   return tm ? getCard(tm.cardId).name : 'a minion';
                 })();
           setActionFeed({
