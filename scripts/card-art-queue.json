@@ -1,227 +1,426 @@
 [
   {
-    "id": "witch_lunar_dragon",
+    "id": "hero_witches_female",
+    "dest": "heroes/witches-female.webp",
+    "aspect": "1:1",
+    "size": [512, 512],
     "done": false,
-    "prompt": "Stylized fantasy card game illustration, majestic celestial lunar dragon with shimmering silver-indigo scales, starry translucent wings and glowing golden crescent horns soaring across a giant luminous full moon above a twilight witch forest, lush painterly Hearthstone card art style, dramatic lighting, no text, no frame"
+    "prompt": "Bright vibrant anime fantasy RPG character portrait like Granblue Fantasy and Genshin Impact, cheerful cute 20-year-old adult witch girl winking playfully with a big happy smile, sparkling amber eyes, oversized starry midnight-blue witch hat with crescent moons, wearing a cute skimpy cropped lace-trimmed velvet halter top showing cleavage and bare midriff with off-shoulder ruffled sleeves and crescent necklace, holding a glowing starlight wand in a twinkling moonlit flower garden, lighthearted upbeat cel-shaded anime illustration, no text, no frame"
   },
   {
-    "id": "witch_coven_enchantress",
+    "id": "hero_witches_male",
+    "dest": "heroes/witches-male.webp",
+    "aspect": "1:1",
+    "size": [512, 512],
     "done": false,
-    "prompt": "Stylized fantasy card game illustration, glamorous adult coven enchantress witch in her mid-20s wearing a flattering starry plum velvet corset gown and ornate crescent hat, casting glowing violet stardust from a floating grimoire with a cute imp familiar beside her, moonlit conservatory, lush painterly Hearthstone card art style, no text, no frame"
+    "prompt": "Bright vibrant anime fantasy RPG character portrait like Granblue Fantasy and Fire Emblem, handsome cheerful 21-year-old athletic muscular adult anime warlock guy with tousled dark hair and warm playful grin, wearing a starry plum pointed mage hat and an unbuttoned open-front gold-embroidered cropped vest completely open to show his sculpted bare muscular chest and abs with a golden crescent pendant, holding a glowing starlight lantern in a sparkling twilight forest, lighthearted upbeat anime illustration, no text, no frame"
   },
   {
-    "id": "princess_starlight_unicorn",
+    "id": "hero_princesses_female",
+    "dest": "heroes/princesses-female.webp",
+    "aspect": "1:1",
+    "size": [512, 512],
     "done": false,
-    "prompt": "Stylized fantasy card game illustration, radiant majestic fairytale white unicorn with spiraled golden horn, delicate rose crown, flowing pastel pink and lavender sparkling mane rearing in a sunlit palace rose garden surrounded by floating petals and golden sunbeams, lush painterly Hearthstone card art style, no text, no frame"
+    "prompt": "Bright vibrant anime fantasy RPG character portrait like Granblue Fantasy and Idol anime, bubbly adorable 20-year-old adult fairytale princess girl with a beaming cheerful smile, wavy golden twin-curled hair and rose-gold tiara, wearing a cute skimpy off-shoulder cropped blush-pink sweetheart corset top showing cleavage and bare midriff with airy white lace ribbons and pearl choker, sunlit blooming palace rose garden with floating petals, lighthearted upbeat cel-shaded anime illustration, no text, no frame"
   },
   {
-    "id": "princess_duchess_melody",
+    "id": "hero_princesses_male",
+    "dest": "heroes/princesses-male.webp",
+    "aspect": "1:1",
+    "size": [512, 512],
     "done": false,
-    "prompt": "Stylized fantasy card game illustration, glamorous adult fairytale duchess in her mid-20s wearing a golden tiara and flattering off-shoulder blush-rose silk ballgown, smiling gracefully beside two adorable fluffy royal puppies in silk bows in a sunlit palace courtyard, lush painterly Hearthstone card art style, no text, no frame"
+    "prompt": "Bright vibrant anime fantasy RPG character portrait like Granblue Fantasy and Fire Emblem, dazzling handsome cheerful 21-year-old muscular adult anime fairytale prince with sunny tousled blond hair, golden circlet crown and bright carefree smile, wearing a loose completely unbuttoned billowing ivory silk shirt and rose-gold royal sash revealing his toned bare muscular chest and abs, sunlit palace balcony with drifting cherry blossoms, lighthearted upbeat anime illustration, no text, no frame"
   },
   {
-    "id": "cyber_overlord_cypher",
+    "id": "hero_cyberpunk_female",
+    "dest": "heroes/cyberpunk-female.webp",
+    "aspect": "1:1",
+    "size": [512, 512],
     "done": false,
-    "prompt": "Stylized sci-fi card game illustration, imposing futuristic cyberpunk net-overlord in sleek black and gold cybernetic armor with glowing cyan holographic crown visor and twin neon plasma blades on a rain-slicked skyscraper rooftop overlooking neon megacity, dynamic painterly card game art style, no text, no frame"
+    "prompt": "Bright vibrant anime sci-fi RPG character portrait like Zenless Zone Zero and Cyberpunk anime, energetic cute 20-year-old adult cyberpunk netrunner girl with a playful cheerful grin and peace-sign attitude, glowing cyan visor perched on her colorful streak hair, wearing an unzipped cropped neon-magenta bomber jacket over a tiny skimpy strappy cutout crop top showing cleavage and toned midriff, bright neon pop megacity backdrop, lighthearted upbeat cel-shaded anime illustration, no text, no frame"
   },
   {
-    "id": "cyber_zeroday_phantom",
+    "id": "hero_cyberpunk_male",
+    "dest": "heroes/cyberpunk-male.webp",
+    "aspect": "1:1",
+    "size": [512, 512],
     "done": false,
-    "prompt": "Stylized sci-fi card game illustration, sleek agile cyberpunk phantom assassin leaping between rain-soaked neon rooftops with glowing magenta holographic wings of digital code and twin electric cyan energy daggers, dynamic painterly card game art style, no text, no frame"
+    "prompt": "Bright vibrant anime sci-fi RPG character portrait like Zenless Zone Zero and anime action RPGs, handsome upbeat 21-year-old athletic muscular adult anime cyberpunk guy with tousled spiky dark hair, glowing cyan optic accent and a bright confident grin, wearing an open neon-trimmed cropped street jacket completely shirtless showing his ripped bare muscular chest, abs, and sleek glowing cyan cyber lines, vivid colorful neon street background, lighthearted energetic anime illustration, no text, no frame"
   },
   {
-    "id": "scifi_solaris_dreadnought",
+    "id": "hero_scifi_female",
+    "dest": "heroes/scifi-female.webp",
+    "aspect": "1:1",
+    "size": [512, 512],
     "done": false,
-    "prompt": "Stylized sci-fi card game illustration, colossal gleaming titanium-white and solar-gold orbital dreadnought capital starship surrounded by a glowing cobalt-blue hexagonal energy shield hovering above a luminous nebula planet while charging radiant ion beams, epic painterly sci-fi card art style, no text, no frame"
+    "prompt": "Bright vibrant anime sci-fi RPG character portrait like Honkai Star Rail and Phantasy Star, cheerful cute 21-year-old adult starfleet captain girl with a bright happy smile and sparkling eyes, wearing a sleek skimpy cropped white, cobalt-blue, and solar-gold space-officer halter top with a playful keyhole cleavage cutout and bare midriff plus holographic shield halo behind her on a sunlit bright starship bridge, lighthearted upbeat cel-shaded anime illustration, no text, no frame"
   },
   {
-    "id": "scifi_titan_colossus",
+    "id": "hero_scifi_male",
+    "dest": "heroes/scifi-male.webp",
+    "aspect": "1:1",
+    "size": [512, 512],
     "done": false,
-    "prompt": "Stylized sci-fi card game illustration, towering heroic brushed titanium-white, cobalt-blue, and solar-gold armored battle mech colossus standing guard on a starship hangar deck with twin glowing energy shields and small white repair droids hovering nearby, epic painterly sci-fi card art style, no text, no frame"
-  },
-  {
-    "id": "princess_corgi_knight",
-    "done": false,
-    "prompt": "Stylized fantasy card game illustration, adorable heroic chubby royal corgi dog wearing gleaming miniature golden knight armor, tiny rose-pink cape and holding a golden kite shield on a sunlit fairytale palace bridge, expressive charming eyes, lush painterly Hearthstone card art style, no text, no frame"
+    "prompt": "Bright vibrant anime sci-fi RPG character portrait like Phantasy Star and Fire Emblem, handsome sunny 21-year-old muscular adult anime starfleet admiral guy with tousled hair, glowing azure holographic eyepiece and warm cheerful grin, wearing sleek white-and-gold armored pauldrons and open-chest tactical harness exposing his broad sculpted bare muscular chest and abs on a bright starship bridge overlooking a golden planet, lighthearted upbeat anime illustration, no text, no frame"
   },
   {
     "id": "witch_puddle_familiar",
+    "dest": "cards/witch_puddle_familiar.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized fantasy card game illustration, adorable fluffy starry midnight-black kitten wearing a tilted tiny golden-trimmed witch hat and glowing crescent moon collar sitting beside bubbling sparkles on a mossy moonlit stone wall, cute painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "princess_teacup_bunny",
-    "done": false,
-    "prompt": "Stylized fantasy card game illustration, irresistibly cute fluffy white baby bunny wearing a tiny golden crown peeking happily out of an ornate pastel-pink and gold porcelain teacup in a sunlit blooming rose garden, lush painterly storybook card art style, no text, no frame"
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy, adorable playful 20-year-old anime catgirl witch familiar with fluffy midnight-black cat ears, starry swishing cat tail and tilted tiny witch hat, bright winking smile, wearing a cute skimpy starry cropped halter top showing cleavage and ruffled mini skirt with hip-high side slit, posing cheerfully with floating golden sparkles on a moonlit garden wall, cel-shaded anime art, no text, no frame"
   },
   {
     "id": "witch_dewdrop_sprite",
+    "dest": "cards/witch_dewdrop_sprite.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized fantasy card game illustration, adorable luminous translucent turquoise dewdrop forest fairy spirit with delicate shimmering wings, leaf crown, holding a glowing golden healing droplet in an enchanted twilight moss garden, lush painterly Hearthstone card art style, no text, no frame"
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy, bubbly cute 20-year-old anime mermaid water-fairy girl with iridescent translucent fairy wings and sparkling aqua mermaid scales along her hips, bright cheerful smile, wearing a dainty skimpy seashell-and-leaf ribbon crop top showing cleavage while cradling a glowing golden healing dewdrop in a twinkling enchanted moonpool, vibrant cel-shaded anime art, no text, no frame"
   },
   {
-    "id": "cyber_neon_blade",
+    "id": "witch_coven_enchantress",
+    "dest": "cards/witch_coven_enchantress.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game illustration, athletic cyberpunk street samurai dashing through neon-lit rain slashing a blazing hot-magenta plasma katana leaving luminous cyan motion arcs across dark wet asphalt, dynamic painterly card game art style, no text, no frame"
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy and Shadowverse, radiant cheerful 21-year-old adult anime arch-witch girl beaming happily with a playful wink, ornate starry crescent witch hat, wearing a cute skimpy low-cut plum velvet corset top and fluttering starry skirt with hip-high side slit, casting sparkling violet stardust from a floating spellbook beside a tiny cute imp, vibrant cel-shaded anime art, no text, no frame"
   },
   {
-    "id": "scifi_valkyrie_interceptor",
+    "id": "witch_lunar_dragon",
+    "dest": "cards/witch_lunar_dragon.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game illustration, sleek white, cobalt-blue, and solar-gold swept-wing orbital starfighter banking sharply through a glowing asteroid nebula with blazing cyan thruster trails and hexagonal deflector shimmer, polished painterly sci-fi card art style, no text, no frame"
-  },
-  {
-    "id": "witch_lantern_moth",
-    "done": false,
-    "prompt": "Stylized fantasy card game illustration, enchanting giant luminous pastel mint-green and gold luna moth with glowing crescent wing markings carrying a tiny warm glowing brass apothecary lantern through a starry twilight forest, painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "princess_swan_maiden",
-    "done": false,
-    "prompt": "Stylized fantasy card game illustration, glamorous graceful adult fairytale swan maiden in her mid-20s with feathered golden tiara and flattering pastel ivory-and-blush silk gown surrounded by shimmering golden divine shield aura and white swans on a sunlit crystal lake, lush painterly card art style, no text, no frame"
-  },
-  {
-    "id": "witch_starlight_apprentice",
-    "done": false,
-    "prompt": "Stylized fantasy card game illustration, pretty alluring adult witch apprentice in her early 20s wearing a starry pointed witch hat and lace-trimmed twilight cloak casting a bright golden starlight spark from her wand inside a cozy candlelit apothecary garden, lush painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "witch_broomstick_courier",
-    "done": false,
-    "prompt": "Stylized fantasy card game illustration, lively adult witch courier in her mid-20s flying swiftly across a starry night sky on an enchanted wooden broomstick trailing golden stardust and pink ribbons with a glowing satchel of potions, lush painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "witch_moonberry_brew",
-    "done": false,
-    "prompt": "Stylized fantasy card game spell illustration, ornate round crystal potion flask overflowing with sparkling magenta-rose moonberry elixir, swirling golden stardust and crescent bubbles on an enchanted wooden witch table, lush painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "witch_cauldron_nova",
-    "done": false,
-    "prompt": "Stylized fantasy card game spell illustration, enchanted cast-iron witch cauldron with glowing golden runes erupting in a dazzling cosmic supernova of violet, magenta, and golden starlight waves in a moonlit garden, dramatic painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "witch_mirror_hex",
-    "done": false,
-    "prompt": "Stylized fantasy card game secret illustration, ornate antique silver hand mirror bordered by golden crescent moons shattering dark magic with a blazing violet-and-gold arcane lightning reflection, mystical twilight backdrop, painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "witch_ward",
-    "done": false,
-    "prompt": "Stylized fantasy card game secret illustration, luminous translucent violet-and-gold enchanted arcane dome inscribed with glowing crescent moon runes protecting a secret midnight herb garden, painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "token_moon_imp",
-    "done": false,
-    "prompt": "Stylized fantasy card game illustration, adorable mischievous little fluffy midnight-violet woodland imp creature with big glowing golden eyes, tiny lavender wings and crescent charm bravely holding a glowing crystal shield pebble, cute painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "princess_songbird_herald",
-    "done": false,
-    "prompt": "Stylized fantasy card game illustration, adorable plump pastel sky-blue songbird wearing a tiny golden crown flying through sunlit cherry blossoms while carrying a glowing rose-ribbon royal scroll surrounded by sparkling musical notes, lush painterly storybook card art style, no text, no frame"
+    "prompt": "Vibrant anime fantasy card game illustration like Granblue Fantasy, dazzling celestial lunar dragon with iridescent silver-indigo scales, starry translucent wings and glowing golden crescent horns soaring gracefully past a luminous full moon over an enchanted witch garden, sparkling starlight trail, crisp anime painterly art, no text, no frame"
   },
   {
     "id": "princess_velvet_fawn",
+    "dest": "cards/princess_velvet_fawn.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized fantasy card game illustration, graceful glowing spotted baby deer fawn wearing a wreath of pink roses and daisies on its head stepping gently across a sunlit meadow with shimmering emerald-and-rose healing sparkles, lush painterly storybook card art style, no text, no frame"
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy, sweet bubbly 20-year-old anime deer-faun girl with adorable velvety spotted fawn ears, tiny flower-wreath antlers and beaming happy smile, wearing a cute skimpy cropped blush-petal halter top showing cleavage and airy high-slit meadow skirt with emerald-and-pink healing sparkles in a sunlit rose garden, vibrant cel-shaded anime art, no text, no frame"
   },
   {
-    "id": "princess_royal_decree",
+    "id": "princess_duchess_melody",
+    "dest": "cards/princess_duchess_melody.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized fantasy card game spell illustration, radiant ivory parchment scroll with ornate golden rollers, glowing rose-pink wax seal and fluttering silk ribbons radiating a golden Divine Shield halo in a sunlit palace hall, painterly Hearthstone card art style, no text, no frame"
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy, cheerful 21-year-old adult anime royal idol duchess girl winking with a bright sunny smile, sparkling golden tiara, wearing a cute skimpy off-shoulder rose-pink cropped corset top showing cleavage and billowing high-slit royal mini skirt surrounded by two adorable fluffy white puppies with pink bows in a sunlit palace courtyard, vibrant cel-shaded anime art, no text, no frame"
   },
   {
-    "id": "princess_blossom_banquet",
+    "id": "princess_starlight_unicorn",
+    "dest": "cards/princess_starlight_unicorn.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized fantasy card game spell illustration, lavish tiered golden tea stand overflowing with pastel pink macarons, floral frosted royal cake, rose tea and sparkling golden healing light in a blooming sunlit palace gazebo, painterly storybook card art style, no text, no frame"
+    "prompt": "Vibrant anime fantasy card game illustration like Granblue Fantasy, radiant majestic fairytale white unicorn with spiraled golden horn, golden rose crown and shimmering pastel pink-and-lavender sparkling mane rearing joyfully in a sunlit blooming palace garden showered in golden petals, crisp anime painterly art, no text, no frame"
   },
   {
-    "id": "princess_royal_bodyguard",
+    "id": "princess_corgi_knight",
+    "dest": "cards/princess_corgi_knight.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized fantasy card game secret illustration, ornate gilded rose-gold and ivory royal kite shield emblazoned with a glowing golden paw-and-rose crest hovering amidst fluttering cherry blossom petals and sunlit beams, painterly Hearthstone card art style, no text, no frame"
+    "prompt": "Vibrant lighthearted anime fantasy card game illustration, irresistibly cute heroic chubby royal corgi dog wearing gleaming miniature golden knight armor, fluttering pink royal cape and tiny golden shield prancing cheerfully on a sunlit fairytale palace bridge, expressive happy eyes, crisp anime storybook art, no text, no frame"
   },
   {
-    "id": "princess_rosegarden_blessing",
+    "id": "cyber_neon_blade",
+    "dest": "cards/cyber_neon_blade.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized fantasy card game secret illustration, radiant glowing pink-and-gold enchanted rose blooming inside a magical swirling wreath of sunlit leaves and golden stardust in a palace courtyard, painterly Hearthstone card art style, no text, no frame"
-  },
-  {
-    "id": "cyber_alley_drone",
-    "done": false,
-    "prompt": "Stylized sci-fi card game illustration, sleek compact carbon-black cyberpunk hover-drone with twin glowing cyan thrusters, crimson optic scanner lens and crackling yellow stun arcs zipping through a rain-lit neon alley, polished painterly card art style, no text, no frame"
-  },
-  {
-    "id": "cyber_street_runner",
-    "done": false,
-    "prompt": "Stylized sci-fi card game illustration, stylish athletic cyberpunk courier sprinting across a glowing neon skybridge wearing a lit amber-and-cyan techwear jacket while tossing a glowing holographic data virus cube, dynamic painterly card art style, no text, no frame"
+    "prompt": "Bright energetic anime sci-fi card game illustration like Zenless Zone Zero, dashing cheerful 21-year-old athletic muscular adult anime cyber-samurai guy grinning mid-dash completely topless with glowing cyan cyber chest-lines and sleek neon shoulder straps, swinging a blazing hot-magenta plasma katana leaving sparkling neon trails on a vivid cyberpunk street, cel-shaded anime art, no text, no frame"
   },
   {
     "id": "cyber_data_leech",
+    "dest": "cards/cyber_data_leech.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game illustration, mysterious alluring cyberpunk net-hacker in a sleek neon-emerald and cyan hooded techsuit channeling glowing green-and-cyan siphoning fiber-optic energy streams into an orb, rain-lit cyber lab, painterly card art style, no text, no frame"
+    "prompt": "Bright lighthearted anime sci-fi card game illustration like Zenless Zone Zero, playful cute 20-year-old anime cyber-catgirl hacker with glowing neon-emerald cat-ear headphones and a cheeky winking smile, wearing a skimpy cropped holographic bikini-style tech top showing cleavage and bare midriff with glowing cyan straps while playfully juggling glowing green energy streams, vibrant cel-shaded anime art, no text, no frame"
   },
   {
-    "id": "cyber_chrome_knife",
+    "id": "cyber_zeroday_phantom",
+    "dest": "cards/cyber_zeroday_phantom.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game spell illustration, razor-sharp futuristic chrome cyber-kunai dagger with blazing hot-magenta plasma edge slicing diagonally through neon rain with bright cyan energy sparks, dynamic painterly card art style, no text, no frame"
+    "prompt": "Bright energetic anime sci-fi card game illustration like Zenless Zone Zero and Honkai, lively cute 20-year-old adult anime cyber-assassin girl leaping joyfully across glowing neon rooftops with radiant holographic magenta angel-code wings, wearing a skimpy strappy cutout cyber crop top and hip-high slit tech mini skirt holding twin bright cyan energy daggers, vibrant cel-shaded anime art, no text, no frame"
   },
   {
-    "id": "cyber_overclock_mod",
+    "id": "cyber_overlord_cypher",
+    "dest": "cards/cyber_overlord_cypher.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game spell illustration, high-tech glowing gold-and-cyan cybernetic neural processor chip surging with bright yellow lightning arcs and holographic circuit traces over dark carbon hardware, painterly card art style, no text, no frame"
+    "prompt": "Bright energetic anime sci-fi card game illustration like Zenless Zone Zero, charismatic grinning 21-year-old muscular adult anime cyberpunk king guy wearing a glowing cyan holographic crown visor and an open gold-and-black cyber mantle completely shirtless revealing his sculpted bare chest, abs, and radiant golden cyber core atop a vibrant neon megacity skyline, cel-shaded anime art, no text, no frame"
   },
   {
-    "id": "cyber_emp_surge",
+    "id": "scifi_valkyrie_interceptor",
+    "dest": "cards/scifi_valkyrie_interceptor.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game spell illustration, massive blinding cyan-and-gold electromagnetic pulse shockwave exploding outward over a futuristic cyberpunk cityscape with jagged arcs of blue lightning disrupting holographic signs, painterly card art style, no text, no frame"
-  },
-  {
-    "id": "cyber_ice_firewall",
-    "done": false,
-    "prompt": "Stylized sci-fi card game secret illustration, impenetrable glowing cyan hexagonal digital firewall barrier emblazoned with a blazing crimson security lock icon crackling with defensive cyber-ice lightning, painterly card art style, no text, no frame"
-  },
-  {
-    "id": "cyber_holo_decoy",
-    "done": false,
-    "prompt": "Stylized sci-fi card game secret illustration, glitching neon-cyan and magenta holographic decoy projection exploding into dazzling sparks above a rigged street projector on wet cyberpunk asphalt, painterly card art style, no text, no frame"
-  },
-  {
-    "id": "scifi_repair_bot",
-    "done": false,
-    "prompt": "Stylized sci-fi card game illustration, adorable sleek glossy titanium-white spherical orbital utility droid with expressive glowing cyan optic eyes, tiny golden antenna and articulated wrench arm floating inside a shimmering golden energy shield bubble on a starship deck, painterly card art style, no text, no frame"
-  },
-  {
-    "id": "scifi_shield_cadet",
-    "done": false,
-    "prompt": "Stylized sci-fi card game illustration, heroic futuristic starfleet vanguard trooper in gleaming white, cobalt-blue, and gold armor bracing behind a radiant glowing hexagonal cyan energy buckler on a starship corridor, polished painterly sci-fi card art style, no text, no frame"
-  },
-  {
-    "id": "scifi_orbital_turret",
-    "done": false,
-    "prompt": "Stylized sci-fi card game illustration, sleek white-and-cobalt automated twin-barrel plasma defense turret surrounded by a golden deflector shield firing sweeping cyan pulse beams across a sunlit spaceport landing pad, polished painterly sci-fi card art style, no text, no frame"
+    "prompt": "Bright upbeat anime sci-fi card game illustration like Honkai Star Rail and Phantasy Star, cheerful cute 20-year-old adult anime valkyrie mecha-girl grinning brightly mid-flight with gleaming white, cobalt-blue, and gold swept starfighter jet wings mounted on her back, wearing a sleek skimpy cropped white-and-cobalt pilot bodysuit showing cleavage and bare midriff flying through a starry sunlit nebula, cel-shaded anime art, no text, no frame"
   },
   {
     "id": "scifi_aegis_sentinel",
+    "dest": "cards/scifi_aegis_sentinel.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game illustration, gleaming heroic titanium-white, cobalt-blue, and gold paladin guardian mech wielding a massive luminous hexagonal plasma shield surrounded by golden energy aura on an orbital platform, epic painterly sci-fi card art style, no text, no frame"
+    "prompt": "Bright upbeat anime sci-fi card game illustration like Honkai Star Rail and Phantasy Star, radiant cheerful 21-year-old adult anime mecha-paladin girl smiling confidently with glowing golden energy wings, wearing sleek skimpy white-and-gold armored bikini-plate top and flowing high-slit cobalt cape while projecting a luminous hexagonal plasma shield on a gleaming orbital deck, cel-shaded anime art, no text, no frame"
+  },
+  {
+    "id": "scifi_solaris_dreadnought",
+    "dest": "cards/scifi_solaris_dreadnought.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Vibrant anime sci-fi card game illustration, colossal gleaming titanium-white and solar-gold orbital dreadnought flagship surrounded by a radiant cobalt-blue hexagonal deflector shield soaring above a colorful nebula planet charging brilliant solar beams, crisp anime space-opera art, no text, no frame"
+  },
+  {
+    "id": "scifi_titan_colossus",
+    "dest": "cards/scifi_titan_colossus.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Vibrant anime sci-fi card game illustration, heroic gleaming white, cobalt-blue, and gold giant super-robot guardian mech standing proudly on a sunlit starship hangar deck with twin holographic shields and cute glossy white repair droids hovering around it, crisp anime mecha art, no text, no frame"
+  },
+  {
+    "id": "witch_starlight_apprentice",
+    "dest": "cards/witch_starlight_apprentice.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy, bubbly adorable 20-year-old adult witch apprentice girl with a cheerful laugh and starry pointed hat, wearing a cute skimpy cropped lilac-and-gold lace vest showing cleavage and breezy ruffled mini skirt while playfully flicking a bright golden starlight spark from her wand in a cozy moonlit herb garden, cel-shaded anime art, no text, no frame"
+  },
+  {
+    "id": "witch_broomstick_courier",
+    "dest": "cards/witch_broomstick_courier.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy, energetic happy 20-year-old adult witch courier girl zooming cheerfully across a starry sky on a ribbon-wrapped broomstick trailing golden stardust, wearing a playful skimpy cropped capelet halter top and fluttering hip-high slit starry skirt with a glowing potion satchel, vibrant cel-shaded anime art, no text, no frame"
+  },
+  {
+    "id": "princess_songbird_herald",
+    "dest": "cards/princess_songbird_herald.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy, adorable bubbly 20-year-old anime songbird fairy girl with pastel sky-blue feathered wings, tiny golden crown and joyful singing smile, wearing a cute skimpy ribbon-tied white-and-blue cropped top showing cleavage and airy feathered mini skirt while carrying a sparkling royal scroll amidst floating petals and music notes, cel-shaded anime art, no text, no frame"
+  },
+  {
+    "id": "princess_swan_maiden",
+    "dest": "cards/princess_swan_maiden.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright lighthearted anime fantasy card game illustration like Granblue Fantasy, beaming graceful 21-year-old adult anime swan-winged maiden girl with shimmering white swan wings and golden feather tiara, smiling warmly in a dainty skimpy low-cut pearl bodice and translucent high-slit silk ballet skirt surrounded by golden sparkles on a sunlit crystal lake, cel-shaded anime art, no text, no frame"
+  },
+  {
+    "id": "cyber_street_runner",
+    "dest": "cards/cyber_street_runner.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright energetic anime sci-fi card game illustration like Zenless Zone Zero, cheerful athletic 20-year-old muscular adult anime cyberpunk runner guy grinning mid-leap across a neon skybridge wearing an open sleeveless cropped yellow-and-cyan vest shirtless showing his toned chest and abs while tossing a sparkling holographic data cube, vivid cel-shaded anime art, no text, no frame"
+  },
+  {
+    "id": "scifi_shield_cadet",
+    "dest": "cards/scifi_shield_cadet.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright upbeat anime sci-fi card game illustration like Phantasy Star and Fire Emblem, energetic smiling 20-year-old muscular adult anime space-cadet guy with tousled hair wearing an unbuttoned white-and-cobalt cropped vanguard vest showing his toned bare chest and abs while enthusiastically holding up a glowing cyan hexagonal energy buckler on a bright starship deck, cel-shaded anime art, no text, no frame"
+  },
+  {
+    "id": "princess_teacup_bunny",
+    "dest": "cards/princess_teacup_bunny.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright adorable anime storybook card game illustration, irresistibly cute fluffy white baby bunny wearing a tiny golden crown peeking joyfully out of an ornate pastel-pink and gold porcelain teacup surrounded by blooming roses and golden sunbeams, crisp anime illustration, no text, no frame"
+  },
+  {
+    "id": "witch_lantern_moth",
+    "dest": "cards/witch_lantern_moth.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright enchanting anime fantasy card game illustration, adorable glowing pastel mint-green and gold giant luna moth creature with sparkling crescent wing patterns carrying a warm glowing brass lantern through a magical starlit twilight garden, crisp anime illustration, no text, no frame"
+  },
+  {
+    "id": "token_moon_imp",
+    "dest": "cards/token_moon_imp.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright cute anime fantasy card game illustration, playful fluffy little lavender-and-indigo moon imp creature with big sparkly golden eyes, cute tiny bat-fairy wings and crescent collar cheerfully holding up a glowing starlight pebble shield in an enchanted garden, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "cyber_alley_drone",
+    "dest": "cards/cyber_alley_drone.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Vibrant anime sci-fi card game illustration, sleek sporty compact cyberpunk hover-drone with cute glowing cyan digital eye visor, twin neon-pink thrusters and playful yellow spark arcs zipping through a colorful neon street, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "scifi_repair_bot",
+    "dest": "cards/scifi_repair_bot.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright upbeat anime sci-fi card game illustration, adorable glossy white-and-cobalt spherical orbital utility robot with happy glowing cyan pixel eyes, tiny golden antenna and mini wrench floating happily inside a shimmering golden energy shield bubble on a bright starship deck, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "scifi_orbital_turret",
+    "dest": "cards/scifi_orbital_turret.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright vibrant anime sci-fi card game illustration, sleek gleaming white, cobalt, and gold twin-barrel automated plasma defense turret surrounded by a golden deflector shield firing sparkling cyan pulse waves across a sunlit starport deck, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "witch_moonberry_brew",
+    "dest": "cards/witch_moonberry_brew.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright anime fantasy card game spell illustration, ornate sparkling crystal potion flask overflowing with glowing magenta-rose moonberry elixir, swirling golden crescent sparkles and starlight bubbles on a cozy enchanted witch table, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "witch_cauldron_nova",
+    "dest": "cards/witch_cauldron_nova.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright anime fantasy card game spell illustration, cute runed witch cauldron erupting in a dazzling colorful supernova of pastel violet, magenta, and golden starlight waves and sparkling stars in a moonlit garden, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "witch_mirror_hex",
+    "dest": "cards/witch_mirror_hex.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright anime fantasy card game secret illustration, ornate antique silver-and-gold hand mirror decorated with crescent moons bouncing back a dazzling violet-and-gold arcane lightning bolt in a sparkling starry swirl, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "witch_ward",
+    "dest": "cards/witch_ward.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright anime fantasy card game secret illustration, radiant shimmering pastel-violet and golden magic barrier dome inscribed with glowing crescent moon runes protecting a flower-filled enchanted garden, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "princess_royal_decree",
+    "dest": "cards/princess_royal_decree.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright anime fantasy card game spell illustration, sparkling ivory royal parchment scroll with gilded rollers, glowing rose-pink wax seal and fluttering satin ribbons radiating a warm golden Divine Shield halo amidst rose petals, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "princess_blossom_banquet",
+    "dest": "cards/princess_blossom_banquet.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright anime storybook card game spell illustration, lavish sparkling golden tiered tea stand overflowing with pastel macarons, strawberry floral cake, rose tea and shimmering golden healing light in a blooming sunlit palace gazebo, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "princess_royal_bodyguard",
+    "dest": "cards/princess_royal_bodyguard.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright anime fantasy card game secret illustration, gleaming rose-gold and ivory royal kite shield emblazoned with a cute golden paw-and-rose crest hovering in sunlit cherry blossom petals and sparkling light beams, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "princess_rosegarden_blessing",
+    "dest": "cards/princess_rosegarden_blessing.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Bright anime fantasy card game secret illustration, luminous glowing pink-and-gold enchanted rose blooming inside a magical swirling wreath of emerald leaves, sunbeams, and golden stardust, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "cyber_chrome_knife",
+    "dest": "cards/cyber_chrome_knife.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Vibrant anime sci-fi card game spell illustration, sleek futuristic chrome cyber-kunai blade with blazing hot-pink plasma edge slicing dynamically through colorful neon energy sparks and cyan holo trails, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "cyber_overclock_mod",
+    "dest": "cards/cyber_overclock_mod.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Vibrant anime sci-fi card game spell illustration, gleaming gold-and-cyan futuristic neural boost chip surging with bright yellow electric sparks and colorful holographic circuit rings, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "cyber_emp_surge",
+    "dest": "cards/cyber_emp_surge.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Vibrant anime sci-fi card game spell illustration, dazzling electric cyan-and-gold electromagnetic pulse shockwave exploding outward across a vivid neon cyberpunk skyline with crackling lightning arcs, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "cyber_ice_firewall",
+    "dest": "cards/cyber_ice_firewall.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Vibrant anime sci-fi card game secret illustration, radiant glowing electric-cyan hexagonal digital firewall barrier with a bold neon-magenta holographic lock icon crackling with cyber sparks, crisp anime art, no text, no frame"
+  },
+  {
+    "id": "cyber_holo_decoy",
+    "dest": "cards/cyber_holo_decoy.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
+    "done": false,
+    "prompt": "Vibrant anime sci-fi card game secret illustration, playful glitching neon-cyan and pink holographic chibi decoy exploding into dazzling confetti-like digital sparks above a glowing street projector, crisp anime art, no text, no frame"
   },
   {
     "id": "scifi_plasma_lance",
+    "dest": "cards/scifi_plasma_lance.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game spell illustration, dazzling precision cobalt-and-white orbital plasma laser beam slicing across starry deep space through a glowing golden holographic targeting reticle, epic painterly sci-fi card art style, no text, no frame"
+    "prompt": "Bright vibrant anime sci-fi card game spell illustration, dazzling cobalt-and-white precision orbital plasma laser beam slicing across colorful starry space through a glowing golden holographic targeting ring, crisp anime art, no text, no frame"
   },
   {
     "id": "scifi_ion_barrage",
+    "dest": "cards/scifi_ion_barrage.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game spell illustration, triple colossal azure-and-white orbital ion cannon beams descending from starships in high orbit creating radiant golden shockwave rings on a planetary surface, epic painterly sci-fi card art style, no text, no frame"
+    "prompt": "Bright vibrant anime sci-fi card game spell illustration, triple brilliant azure-and-white orbital ion cannon beams descending from bright starships in orbit creating radiant golden shockwave rings, crisp anime art, no text, no frame"
   },
   {
     "id": "scifi_stasis_field",
+    "dest": "cards/scifi_stasis_field.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game secret illustration, shimmering concentric cyan-and-gold temporal stasis rings suspending glowing golden energy crystals in midair inside a sleek starship chamber, polished painterly sci-fi card art style, no text, no frame"
+    "prompt": "Bright vibrant anime sci-fi card game secret illustration, shimmering cyan-and-gold concentric temporal stasis rings suspending glowing golden energy crystals midair inside a gleaming sunlit starship chamber, crisp anime art, no text, no frame"
   },
   {
     "id": "scifi_phase_barrier",
+    "dest": "cards/scifi_phase_barrier.webp",
+    "aspect": "4:3",
+    "size": [512, 384],
     "done": false,
-    "prompt": "Stylized sci-fi card game secret illustration, luminous curved translucent cyan-and-gold hexagonal deflector shield wall projecting smoothly between gleaming white starship floor emitters, polished painterly sci-fi card art style, no text, no frame"
+    "prompt": "Bright vibrant anime sci-fi card game secret illustration, luminous curved translucent cyan-and-gold hexagonal deflector energy shield wall glowing smoothly between polished white starship floor emitters, crisp anime art, no text, no frame"
   }
 ]

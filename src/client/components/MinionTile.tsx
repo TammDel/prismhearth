@@ -9,6 +9,8 @@ interface MinionTileProps {
   isSelected: boolean;
   isValidEnemyTarget: boolean;
   isValidFriendlyTarget: boolean;
+  lungeVector?: { dx: number; dy: number } | null;
+  isHitShaking?: boolean;
   onClick: () => void;
   onPointerDown?: (e: React.PointerEvent) => void;
   onInspect: (card: CardDefinition) => void;
@@ -21,6 +23,8 @@ export const MinionTile: React.FC<MinionTileProps> = ({
   isSelected,
   isValidEnemyTarget,
   isValidFriendlyTarget,
+  lungeVector,
+  isHitShaking = false,
   onClick,
   onPointerDown,
   onInspect,
@@ -40,6 +44,8 @@ export const MinionTile: React.FC<MinionTileProps> = ({
     isSelected ? 'selected-attacker' : '',
     isValidEnemyTarget ? 'valid-target' : '',
     isValidFriendlyTarget ? 'valid-friendly-target' : '',
+    lungeVector ? 'lunging' : '',
+    isHitShaking ? 'hit-shake' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -48,9 +54,17 @@ export const MinionTile: React.FC<MinionTileProps> = ({
   const hpDamaged = minion.health < minion.maxHealth;
   const hpBuffed = !hpDamaged && minion.maxHealth > (def.health ?? 0);
 
+  const customStyle = lungeVector
+    ? ({
+        '--lunge-x': `${lungeVector.dx}px`,
+        '--lunge-y': `${lungeVector.dy}px`,
+      } as React.CSSProperties)
+    : undefined;
+
   return (
     <div
       className={classes}
+      style={customStyle}
       data-target-kind="MINION"
       data-target-uid={minion.uid}
       onClick={(e) => {

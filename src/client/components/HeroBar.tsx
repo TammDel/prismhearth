@@ -25,6 +25,7 @@ interface HeroBarProps {
   isHeroPowerSelected: boolean;
   isValidEnemyTarget: boolean;
   isValidFriendlyTarget: boolean;
+  isHitShaking?: boolean;
   secrets?: ActiveSecret[];
   secretCount: number;
   onHeroClick: () => void;
@@ -50,6 +51,7 @@ export const HeroBar: React.FC<HeroBarProps> = ({
   isHeroPowerSelected,
   isValidEnemyTarget,
   isValidFriendlyTarget,
+  isHitShaking = false,
   secrets,
   secretCount,
   onHeroClick,
@@ -69,6 +71,7 @@ export const HeroBar: React.FC<HeroBarProps> = ({
             'hero-portrait-btn',
             isValidEnemyTarget ? 'valid-target' : '',
             isValidFriendlyTarget ? 'valid-heal-target' : '',
+            isHitShaking ? 'hit-shake' : '',
           ]
             .filter(Boolean)
             .join(' ')}

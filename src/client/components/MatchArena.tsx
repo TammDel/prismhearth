@@ -22,6 +22,7 @@ interface MatchArenaProps {
   isAiThinking?: boolean;
   opponentConnected?: boolean;
   rematchStatusText?: string;
+  onBlockingModalChange?: (open: boolean) => void;
   onAction: (action: GameAction) => void;
   onRematch: () => void;
   onSwapDecks: () => void;
@@ -51,9 +52,45 @@ interface FloatFx {
   tone: 'damage' | 'heal' | 'shield' | 'buff';
 }
 
-interface SecretRevealState {
+interface StrikeBeam {
+  id: number;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  color: string;
+}
+
+interface SecretRevealItem {
+  id: number;
   card: CardDefinition;
   ownerName: string;
+}
+
+interface ActionFeedItem {
+  text: string;
+  thumb?: string;
+}
+
+interface CardSpotlightItem {
+  id: number;
+  card: CardDefinition;
+  actorName: string;
+}
+
+function getTargetCenter(target: TargetRef): { x: number; y: number } {
+  const el =
+    target.kind === 'HERO'
+      ? document.querySelector(
+          `[data-target-kind="HERO"][data-target-player="${target.player}"]`
+        )
+      : document.querySelector(
+          `[data-target-kind="MINION"][data-target-uid="${target.uid}"]`
+        );
+  const rect = el?.getBoundingClientRect();
+  return rect
+    ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+    : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 }
 
 function computeValidTargets(
@@ -143,6 +180,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
   isAiThinking = false,
   opponentConnected = true,
   rematchStatusText,
+  onBlockingModalChange,
   onAction,
   onRematch,
   onSwapDecks,
@@ -155,13 +193,29 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
   const [showLog, setShowLog] = useState(false);
   const [muted, setMuted] = useState(() => sfx.isMuted());
   const [turnToast, setTurnToast] = useState<string | null>(null);
-  const [secretReveal, setSecretReveal] = useState<SecretRevealState | null>(null);
+  const [secretQueue, setSecretQueue] = useState<SecretRevealItem[]>([]);
   const [floatFx, setFloatFx] = useState<FloatFx[]>([]);
+  const [strikeBeams, setStrikeBeams] = useState<StrikeBeam[]>([]);
+  const [lungingMap, setLungingMap] = useState<Record<string, { dx: number; dy: number }>>({});
+  const [shakingTargets, setShakingTargets] = useState<Set<string>>(new Set());
+  const [actionFeed, setActionFeed] = useState<ActionFeedItem | null>(null);
+  const [cardSpotlight, setCardSpotlight] = useState<CardSpotlightItem | null>(null);
   const fxCounterRef = useRef(0);
 
   const isMyTurn = state.phase === 'PLAYING' && state.activePlayer === state.viewer;
   const myFaction = FACTIONS[state.self.faction];
   const oppFaction = FACTIONS[state.opponent.faction];
+  const activeSecretModal = secretQueue[0] ?? null;
+
+  // Notify parent (e.g. pause AI turn timer) whenever a click-to-dismiss Secret popup is open
+  useEffect(() => {
+    onBlockingModalChange?.(secretQueue.length > 0);
+  }, [secretQueue.length, onBlockingModalChange]);
+
+  const dismissActiveSecret = useCallback(() => {
+    sfx.click();
+    setSecretQueue((prev) => prev.slice(1));
+  }, []);
 
   // Clear selection when turn or phase changes
   useEffect(() => {
@@ -169,36 +223,49 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
     setDrag(null);
   }, [state.activePlayer, state.phase, state.turn]);
 
-  // Reset mulligan selection on new match
+  // Reset per-match UI on rematch
   useEffect(() => {
     setMulliganSelected(new Set());
+    setSecretQueue([]);
+    setActionFeed(null);
+    setCardSpotlight(null);
   }, [state.matchId]);
 
   const spawnFxForTarget = useCallback(
     (target: TargetRef, text: string, tone: FloatFx['tone']) => {
-      let el: Element | null = null;
-      if (target.kind === 'HERO') {
-        el = document.querySelector(
-          `[data-target-kind="HERO"][data-target-player="${target.player}"]`
-        );
-      } else {
-        el = document.querySelector(
-          `[data-target-kind="MINION"][data-target-uid="${target.uid}"]`
-        );
-      }
-
-      const rect = el?.getBoundingClientRect();
-      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const { x, y } = getTargetCenter(target);
       fxCounterRef.current += 1;
       const id = fxCounterRef.current;
       setFloatFx((prev) => [...prev, { id, x, y, text, tone }]);
       window.setTimeout(() => {
         setFloatFx((prev) => prev.filter((item) => item.id !== id));
-      }, 1100);
+      }, 1200);
     },
     []
   );
+
+  const triggerHitShake = useCallback((target: TargetRef) => {
+    const key = target.kind === 'HERO' ? `HERO_${target.player}` : `MINION_${target.uid}`;
+    setShakingTargets((prev) => new Set(prev).add(key));
+    window.setTimeout(() => {
+      setShakingTargets((prev) => {
+        const next = new Set(prev);
+        next.delete(key);
+        return next;
+      });
+    }, 480);
+  }, []);
+
+  const spawnBeam = useCallback((from: TargetRef, to: TargetRef, color: string) => {
+    const p1 = getTargetCenter(from);
+    const p2 = getTargetCenter(to);
+    fxCounterRef.current += 1;
+    const id = fxCounterRef.current;
+    setStrikeBeams((prev) => [...prev, { id, x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, color }]);
+    window.setTimeout(() => {
+      setStrikeBeams((prev) => prev.filter((b) => b.id !== id));
+    }, 620);
+  }, []);
 
   // Process visual & audio events when a new batch arrives
   useEffect(() => {
@@ -206,23 +273,121 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
 
     for (const ev of latestEvents) {
       switch (ev.type) {
-        case 'TURN_START':
+        case 'TURN_START': {
           sfx.turnStart();
-          setTurnToast(ev.player === state.viewer ? 'YOUR TURN' : `${state.opponent.name}'S TURN`);
-          window.setTimeout(() => setTurnToast(null), 1350);
+          const who = ev.player === state.viewer ? 'YOUR TURN' : `${state.opponent.name}'S TURN`;
+          setTurnToast(who);
+          setActionFeed({
+            text: `Turn ${ev.turn} — ${ev.player === state.viewer ? 'Your turn' : `${state.opponent.name}'s turn`}`,
+            thumb:
+              ev.player === state.self.id
+                ? myFaction.heroes[state.self.heroGender].art
+                : oppFaction.heroes[state.opponent.heroGender].art,
+          });
+          window.setTimeout(() => setTurnToast(null), 1200);
           break;
+        }
         case 'CARD_DRAWN':
           if (ev.player === state.viewer) sfx.draw();
           break;
-        case 'CARD_PLAYED':
+        case 'CARD_PLAYED': {
+          const actorName = ev.player === state.self.id ? state.self.name : state.opponent.name;
           if (ev.cardType === 'MINION') sfx.summon();
           else if (ev.cardType === 'SECRET') sfx.secretSet();
           else sfx.spell();
+
+          if (ev.cardId === 'hidden_secret') {
+            setActionFeed({
+              text: `${actorName} set a hidden Secret (?)`,
+              thumb: oppFaction.heroes[state.opponent.heroGender].art,
+            });
+          } else {
+            const cardDef = getCard(ev.cardId);
+            setActionFeed({
+              text:
+                ev.cardType === 'MINION'
+                  ? `${actorName} summoned ${cardDef.name}`
+                  : ev.cardType === 'SECRET'
+                    ? `${actorName} set a Secret`
+                    : `${actorName} cast ${cardDef.name}`,
+              thumb: cardDef.art,
+            });
+
+            // Show a clear card spotlight when opponent/AI plays a visible card
+            if (ev.player !== state.viewer && ev.cardType !== 'SECRET') {
+              fxCounterRef.current += 1;
+              const spotId = fxCounterRef.current;
+              setCardSpotlight({ id: spotId, card: cardDef, actorName });
+              window.setTimeout(() => {
+                setCardSpotlight((curr) => (curr?.id === spotId ? null : curr));
+              }, 1600);
+            }
+          }
+
+          if (ev.target) {
+            spawnBeam({ kind: 'HERO', player: ev.player }, ev.target, '#38bdf8');
+          }
           break;
-        case 'ATTACK_DECLARED':
+        }
+        case 'HERO_POWER_USED': {
+          const actorName = ev.player === state.self.id ? state.self.name : state.opponent.name;
+          const actorArt =
+            ev.player === state.self.id
+              ? myFaction.heroes[state.self.heroGender].art
+              : oppFaction.heroes[state.opponent.heroGender].art;
+          setActionFeed({ text: `${actorName} used ${ev.name}`, thumb: actorArt });
+          if (ev.target) {
+            spawnBeam({ kind: 'HERO', player: ev.player }, ev.target, '#fde047');
+          }
+          break;
+        }
+        case 'ATTACK_DECLARED': {
           sfx.attack();
+          const fromRef: TargetRef = { kind: 'MINION', uid: ev.attackerUid };
+          const p1 = getTargetCenter(fromRef);
+          const p2 = getTargetCenter(ev.target);
+          const dx = Math.round((p2.x - p1.x) * 0.48);
+          const dy = Math.round((p2.y - p1.y) * 0.48);
+
+          setLungingMap((prev) => ({ ...prev, [ev.attackerUid]: { dx, dy } }));
+          window.setTimeout(() => {
+            setLungingMap((prev) => {
+              const copy = { ...prev };
+              delete copy[ev.attackerUid];
+              return copy;
+            });
+          }, 480);
+
+          spawnBeam(
+            fromRef,
+            ev.target,
+            ev.attackerOwner === state.viewer ? '#fde047' : '#fb7185'
+          );
+          triggerHitShake(ev.target);
+
+          const attackerMinion =
+            state.self.board.find((m) => m.uid === ev.attackerUid) ??
+            state.opponent.board.find((m) => m.uid === ev.attackerUid);
+          const atkCard = attackerMinion ? getCard(attackerMinion.cardId) : null;
+          const targetLabel =
+            ev.target.kind === 'HERO'
+              ? ev.target.player === state.self.id
+                ? state.self.name
+                : state.opponent.name
+              : (() => {
+                  const tm =
+                    state.self.board.find((m) => m.uid === ev.target.uid) ??
+                    state.opponent.board.find((m) => m.uid === ev.target.uid);
+                  return tm ? getCard(tm.cardId).name : 'a minion';
+                })();
+          setActionFeed({
+            text: `${atkCard?.name ?? 'Minion'} attacked ${targetLabel}!`,
+            thumb: atkCard?.art,
+          });
           break;
+        }
         case 'DAMAGE':
+          triggerHitShake(ev.target);
           spawnFxForTarget(ev.target, `-${ev.amount}`, 'damage');
           break;
         case 'HEAL':
@@ -235,6 +400,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
           break;
         case 'DIVINE_SHIELD_POPPED':
           sfx.divineShieldPop();
+          triggerHitShake({ kind: 'MINION', uid: ev.targetUid });
           spawnFxForTarget({ kind: 'MINION', uid: ev.targetUid }, 'SHIELD POP!', 'buff');
           break;
         case 'BUFF_APPLIED':
@@ -254,8 +420,14 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
           const secCard = getCard(ev.cardId);
           const ownerName =
             ev.owner === state.self.id ? state.self.name : state.opponent.name;
-          setSecretReveal({ card: secCard, ownerName });
-          window.setTimeout(() => setSecretReveal(null), 2150);
+          fxCounterRef.current += 1;
+          const id = fxCounterRef.current;
+          // Push to click-to-dismiss queue so player ALWAYS gets time to read it!
+          setSecretQueue((prev) => [...prev, { id, card: secCard, ownerName }]);
+          setActionFeed({
+            text: `Secret Triggered! ${ownerName}'s ${secCard.name}`,
+            thumb: secCard.art,
+          });
           break;
         }
         case 'GAME_OVER':
@@ -285,7 +457,6 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
     return false;
   }, [isMyTurn, canUseMyHeroPower, state]);
 
-  // Active valid targets for current selection or drag
   const activeSelection = drag?.active ? drag.selection : selection;
   const highlightedTargets = useMemo<TargetRef[]>(() => {
     if (!activeSelection) return [];
@@ -333,9 +504,14 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
     [onAction, state.viewer]
   );
 
-  // Escape key cancels current selection
+  // Keyboard shortcuts: Escape cancels selection / closes modals; Enter/Space dismisses Secret modal
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (activeSecretModal && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        dismissActiveSecret();
+        return;
+      }
       if (e.key === 'Escape') {
         setSelection(null);
         setDrag(null);
@@ -344,7 +520,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [activeSecretModal, dismissActiveSecret]);
 
   // Global pointer move & up for smooth drag-and-drop on mouse & touch
   useEffect(() => {
@@ -392,7 +568,6 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
           }
         }
 
-        // Dropping a non-targeted card anywhere on the battlefield plays it immediately!
         if (
           drag.selection.kind === 'CARD' &&
           !drag.selection.needsTarget &&
@@ -427,7 +602,6 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
       card.targetType && card.targetType !== 'NONE' && targets.length > 0
     );
 
-    // Second tap on an already selected non-targeted card plays it immediately!
     if (selection?.kind === 'CARD' && selection.cardUid === cardUid) {
       if (!needsTarget) {
         executeSelectionOnTarget(selection);
@@ -572,6 +746,16 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
         <div className="arena-center-seam" />
       </div>
 
+      {/* Top-Left Live Action Feed Pill */}
+      {actionFeed && state.phase === 'PLAYING' && (
+        <div className="action-feed-pill">
+          {actionFeed.thumb && (
+            <img className="action-feed-thumb" src={actionFeed.thumb} alt="" />
+          )}
+          <span className="action-feed-text">{actionFeed.text}</span>
+        </div>
+      )}
+
       {/* Top-right compact HUD controls */}
       <div className="arena-hud-controls">
         {!opponentConnected && (
@@ -645,6 +829,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
             player: state.opponent.id,
           })}
           isValidFriendlyTarget={false}
+          isHitShaking={shakingTargets.has(`HERO_${state.opponent.id}`)}
           secretCount={state.opponent.secretCount}
           onHeroClick={() => handleHeroClick(state.opponent.id)}
         />
@@ -663,6 +848,8 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
                 isSelected={false}
                 isValidEnemyTarget={isTargetHighlighted({ kind: 'MINION', uid: m.uid })}
                 isValidFriendlyTarget={false}
+                lungeVector={lungingMap[m.uid] ?? null}
+                isHitShaking={shakingTargets.has(`MINION_${m.uid}`)}
                 onClick={() => handleEnemyMinionClick(m.uid)}
                 onInspect={setInspectedCard}
               />
@@ -697,6 +884,8 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
                 }
                 isValidEnemyTarget={false}
                 isValidFriendlyTarget={isTargetHighlighted({ kind: 'MINION', uid: m.uid })}
+                lungeVector={lungingMap[m.uid] ?? null}
+                isHitShaking={shakingTargets.has(`MINION_${m.uid}`)}
                 onClick={() => handleFriendlyMinionClick(m.uid)}
                 onPointerDown={(e) => handleFriendlyMinionPointerDown(e, m.uid)}
                 onInspect={setInspectedCard}
@@ -727,6 +916,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
             kind: 'HERO',
             player: state.self.id,
           })}
+          isHitShaking={shakingTargets.has(`HERO_${state.self.id}`)}
           secrets={state.self.secrets}
           secretCount={state.self.secrets.length}
           onHeroClick={() => handleHeroClick(state.self.id)}
@@ -735,10 +925,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
         />
 
         {/* Friendly Hand Tray */}
-        <div
-          className="hand-tray"
-          onClick={(e) => e.stopPropagation()}
-        >
+        <div className="hand-tray" onClick={(e) => e.stopPropagation()}>
           {state.self.hand.map((cardInst) => {
             const def = getCard(cardInst.cardId);
             const playable = isCardPlayable(state, cardInst.uid);
@@ -751,6 +938,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
                   size="compact"
                   playable={playable}
                   selected={selected}
+                  showInspectButton={true}
                   onClick={() => handleHandCardClick(cardInst.uid, def)}
                   onPointerDown={(e) => handleHandCardPointerDown(e, cardInst.uid, def)}
                   onInspect={setInspectedCard}
@@ -760,6 +948,16 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
           })}
         </div>
       </div>
+
+      {/* Opponent Card-Played Spotlight */}
+      {cardSpotlight && (
+        <div className="played-card-spotlight">
+          <div className="played-card-spotlight-label">
+            {cardSpotlight.actorName} played:
+          </div>
+          <CardView card={cardSpotlight.card} />
+        </div>
+      )}
 
       {/* End Turn Floating Dock */}
       {state.phase === 'PLAYING' && (
@@ -786,6 +984,44 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
           </button>
         </div>
       )}
+
+      {/* Animated Combat Strike Beams & Spell Projectiles */}
+      {strikeBeams.map((beam) => (
+        <svg key={beam.id} className="strike-beam-svg">
+          <defs>
+            <marker
+              id={`strike_head_${beam.id}`}
+              markerWidth="14"
+              markerHeight="12"
+              refX="10"
+              refY="6"
+              orient="auto"
+            >
+              <polygon points="0 0, 14 6, 0 12" fill={beam.color} />
+            </marker>
+          </defs>
+          <path
+            d={`M ${beam.x1} ${beam.y1} Q ${(beam.x1 + beam.x2) / 2} ${
+              Math.min(beam.y1, beam.y2) - 42
+            } ${beam.x2} ${beam.y2}`}
+            fill="none"
+            stroke={beam.color}
+            strokeWidth="8"
+            strokeLinecap="round"
+            opacity="0.35"
+          />
+          <path
+            d={`M ${beam.x1} ${beam.y1} Q ${(beam.x1 + beam.x2) / 2} ${
+              Math.min(beam.y1, beam.y2) - 42
+            } ${beam.x2} ${beam.y2}`}
+            fill="none"
+            stroke={beam.color}
+            strokeWidth="4"
+            strokeLinecap="round"
+            markerEnd={`url(#strike_head_${beam.id})`}
+          />
+        </svg>
+      ))}
 
       {/* Drag-and-Drop Curved SVG Targeting Arrow */}
       {drag?.active && (
@@ -835,35 +1071,48 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
       {/* Turn Change Toast */}
       {turnToast && <div className="turn-toast">{turnToast}</div>}
 
-      {/* Secret Reveal Banner */}
-      {secretReveal && (
-        <div className="secret-reveal-banner">
-          <img src={secretReveal.card.art} alt={secretReveal.card.name} />
-          <div>
+      {/* Interactive Click-to-Dismiss Secret Reveal Modal */}
+      {activeSecretModal && (
+        <div className="modal-backdrop" onClick={dismissActiveSecret}>
+          <div className="secret-modal-panel" onClick={(e) => e.stopPropagation()}>
             <div
               style={{
-                fontSize: '0.72rem',
+                fontSize: '0.82rem',
                 textTransform: 'uppercase',
-                letterSpacing: '0.1em',
+                letterSpacing: '0.14em',
                 color: '#f0abfc',
-                fontWeight: 700,
+                fontWeight: 800,
               }}
             >
-              Secret Revealed · {secretReveal.ownerName}
+              ★ Secret Triggered · {activeSecretModal.ownerName} ★
             </div>
-            <div
+            <img
+              className="secret-modal-art"
+              src={activeSecretModal.card.art}
+              alt={activeSecretModal.card.name}
+            />
+            <h2
               style={{
+                margin: 0,
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.15rem',
-                fontWeight: 700,
-                color: '#fff',
+                fontSize: '1.6rem',
+                color: '#ffffff',
               }}
             >
-              {secretReveal.card.name}
-            </div>
-            <div style={{ fontSize: '0.84rem', color: '#f3e8ff' }}>
-              {secretReveal.card.description}
-            </div>
+              {activeSecretModal.card.name}
+            </h2>
+            <p style={{ margin: 0, fontSize: '1.05rem', color: '#f3e8ff', lineHeight: 1.45 }}>
+              {activeSecretModal.card.description}
+            </p>
+            <button
+              type="button"
+              className="btn btn-primary btn-lg"
+              onClick={dismissActiveSecret}
+            >
+              {secretQueue.length > 1
+                ? `Got it — Next Secret (${secretQueue.length - 1} more)`
+                : 'Got it — Continue'}
+            </button>
           </div>
         </div>
       )}
@@ -932,20 +1181,39 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
         </div>
       )}
 
-      {/* Card Detail Inspector Modal */}
+      {/* Big Card Artwork Showcase Modal */}
       {inspectedCard && (
         <div className="modal-backdrop" onClick={() => setInspectedCard(null)}>
-          <div
-            className="modal-panel"
-            style={{ maxWidth: '400px' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <CardView card={inspectedCard} size="large" />
+          <div className="art-inspect-modal" onClick={(e) => e.stopPropagation()}>
+            <img
+              className="art-inspect-card-img"
+              src={inspectedCard.art}
+              alt={inspectedCard.name}
+            />
+            <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', color: 'var(--gold-bright)' }}>
+              {inspectedCard.name}
+            </h2>
+            <div className="art-inspect-stats-row">
+              <span className="art-stat-pill mana">💎 {inspectedCard.cost} Mana</span>
+              <span className="art-stat-pill">
+                {inspectedCard.legendary ? '★ Legendary ' : ''}
+                {inspectedCard.type}
+              </span>
+              {inspectedCard.type === 'MINION' && (
+                <>
+                  <span className="art-stat-pill atk">⚔ {inspectedCard.attack} Attack</span>
+                  <span className="art-stat-pill hp">♥ {inspectedCard.health} Health</span>
+                </>
+              )}
+            </div>
+            <p style={{ margin: 0, fontSize: '1rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>
+              {inspectedCard.description}
+            </p>
             <p
               style={{
                 margin: 0,
                 fontStyle: 'italic',
-                color: 'var(--text-secondary)',
+                color: 'var(--text-muted)',
                 fontSize: '0.9rem',
               }}
             >
@@ -953,7 +1221,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
             </p>
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-primary"
               onClick={() => setInspectedCard(null)}
             >
               Close
@@ -963,7 +1231,7 @@ export const MatchArena: React.FC<MatchArenaProps> = ({
       )}
 
       {/* Victory / Defeat Modal with Instant Rematch & Swap Decks */}
-      {state.phase === 'GAME_OVER' && (
+      {state.phase === 'GAME_OVER' && !activeSecretModal && (
         <div className="modal-backdrop">
           <div className="modal-panel" style={{ maxWidth: '460px' }}>
             <h2 style={{ fontSize: '2.1rem' }}>

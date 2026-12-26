@@ -61,6 +61,7 @@ export const App: React.FC = () => {
   const [spEvents, setSpEvents] = useState<GameEvent[]>([]);
   const [spEventBatch, setSpEventBatch] = useState(0);
   const [isAiThinking, setIsAiThinking] = useState(false);
+  const [isArenaModalOpen, setIsArenaModalOpen] = useState(false);
 
   // ---------------- LAN Multiplayer State ----------------
   const playerTokenRef = useRef<string>(getOrCreatePlayerToken());
@@ -126,11 +127,14 @@ export const App: React.FC = () => {
     });
   }, []);
 
-  // Animated, readable AI turn pacing
+  // Animated, readable AI turn pacing (pauses while click-to-dismiss Secret popup is open!)
   useEffect(() => {
     if (screen !== 'SP_MATCH' || !spState) return;
     if (spState.phase !== 'PLAYING' || spState.activePlayer !== 1) {
       setIsAiThinking(false);
+      return;
+    }
+    if (isArenaModalOpen) {
       return;
     }
 
@@ -141,10 +145,10 @@ export const App: React.FC = () => {
       setSpState(res.state);
       setSpEvents(sanitizeEventsForPlayer(res.events, 0));
       setSpEventBatch((n) => n + 1);
-    }, 760);
+    }, 1150);
 
     return () => window.clearTimeout(timer);
-  }, [screen, spState, spConfig.difficulty]);
+  }, [screen, spState, spConfig.difficulty, isArenaModalOpen]);
 
   // =========================================================================
   // OFFLINE LAN WEBSOCKET CONNECTION & AUTO-RECONNECT
@@ -312,6 +316,7 @@ export const App: React.FC = () => {
         latestEvents={spEvents}
         eventBatchId={spEventBatch}
         isAiThinking={isAiThinking}
+        onBlockingModalChange={setIsArenaModalOpen}
         onAction={handleSinglePlayerAction}
         onRematch={startSinglePlayerMatch}
         onSwapDecks={() => setScreen('SP_SETUP')}

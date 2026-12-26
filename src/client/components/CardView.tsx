@@ -7,6 +7,7 @@ interface CardViewProps {
   playable?: boolean;
   selected?: boolean;
   copies?: number;
+  showInspectButton?: boolean;
   onClick?: () => void;
   onInspect?: (card: CardDefinition) => void;
   onPointerDown?: (e: React.PointerEvent) => void;
@@ -18,6 +19,7 @@ export const CardView: React.FC<CardViewProps> = ({
   playable = false,
   selected = false,
   copies,
+  showInspectButton = false,
   onClick,
   onInspect,
   onPointerDown,
@@ -77,6 +79,21 @@ export const CardView: React.FC<CardViewProps> = ({
       <div className="card-text-box">
         <span>{card.description}</span>
       </div>
+
+      {showInspectButton && onInspect && (
+        <button
+          type="button"
+          className="card-inspect-btn"
+          title="View large artwork & details"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            onInspect(card);
+          }}
+        >
+          🔍 View
+        </button>
+      )}
 
       {card.type === 'MINION' && (
         <>
